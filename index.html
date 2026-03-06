@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Math Problem Generator</title>
+
+<style>
+body{
+font-family: Arial;
+text-align:center;
+background:#f4f6ff;
+margin-top:100px;
+}
+
+.container{
+background:white;
+padding:30px;
+width:400px;
+margin:auto;
+border-radius:10px;
+box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+}
+
+button{
+padding:10px 20px;
+font-size:16px;
+margin-top:10px;
+cursor:pointer;
+}
+
+input{
+padding:8px;
+font-size:16px;
+width:100px;
+text-align:center;
+}
+
+#result{
+margin-top:15px;
+font-weight:bold;
+}
+
+#score{
+margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Math Problem Generator</h2>
+
+<p id="question">Press Generate Problem</p>
+
+<input type="number" id="answer" placeholder="Answer">
+
+<br>
+
+<button onclick="generateProblem()">Generate Problem</button>
+<button onclick="checkAnswer()">Submit</button>
+
+<p id="result"></p>
+
+<p id="score">Score: 0</p>
+
+</div>
+
+<script>
+
+let correctAnswer
+let score = 0
+
+function generateProblem(){
+
+let type = Math.floor(Math.random()*3)
+
+if(type == 0){
+
+let a = Math.floor(Math.random()*10)+1
+let b = Math.floor(Math.random()*20)+1
+let x = Math.floor(Math.random()*10)+1
+let c = a*x + b
+
+document.getElementById("question").innerHTML =
+"Solve for x: " + a + "x + " + b + " = " + c
+
+correctAnswer = x
+
+}
+
+else if(type == 1){
+
+let x1 = Math.floor(Math.random()*10)
+let y1 = Math.floor(Math.random()*10)
+let x2 = Math.floor(Math.random()*10)
+let y2 = Math.floor(Math.random()*10)
+
+let dist = Math.sqrt((x2-x1)**2 + (y2-y1)**2).toFixed(2)
+
+document.getElementById("question").innerHTML =
+"Distance between ("+x1+","+y1+") and ("+x2+","+y2+") ? (2 decimals)"
+
+correctAnswer = dist
+
+}
+
+else{
+
+let a = Math.floor(Math.random()*20)
+let b = Math.floor(Math.random()*20)
+
+document.getElementById("question").innerHTML =
+"What is "+a+" + "+b+" ?"
+
+correctAnswer = a+b
+
+}
+
+document.getElementById("result").innerHTML=""
+document.getElementById("answer").value=""
+
+}
+
+function checkAnswer(){
+
+let userAnswer = document.getElementById("answer").value
+
+if(userAnswer == correctAnswer){
+
+score++
+
+document.getElementById("result").innerHTML="✅ Correct!"
+
+}
+
+else{
+
+document.getElementById("result").innerHTML="❌ Wrong! Answer: "+correctAnswer
+
+}
+
+document.getElementById("score").innerHTML="Score: "+score
+
+}
+
+</script>
+
+</body>
+</html>
